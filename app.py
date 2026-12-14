@@ -780,7 +780,7 @@ def _get_client():
             "Defina a variavel de ambiente OPENAI_API_KEY no Render "
             "(ou num arquivo .env local, que nunca deve ir para o Git)."
         )
-    return OpenAI(api_key=chave)
+    return OpenAI(api_key=chave, timeout=90.0, max_retries=1)
 
 
 # ---------------------------------------------------------------- rotas de paginas
@@ -1517,7 +1517,9 @@ def _gerar_lote(client, materia, nivel, tema, inicio, fim, adaptada,
     _modo = _normalizar_dificuldade(dificuldade)
     if not _modo and str(nivel).strip().upper() == "ENEM":
         _modo = "enem"
-    _max_tokens = 12000 if _modo in ("enem", "dificil") else 8000
+    _qtd_lote = fim - inicio + 1
+    _teto_por_questao = 1200 if _modo in ("enem", "dificil") else 800
+    _max_tokens = max(1500, _teto_por_questao * _qtd_lote)
     r = client.chat.completions.create(
         model="gpt-4o-mini",
         messages=[{"role": "user", "content": prompt}],
