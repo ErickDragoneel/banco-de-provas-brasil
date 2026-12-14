@@ -1916,21 +1916,11 @@ def _gerar_prova_completa(materia, nivel, tema, quantidade, adaptada,
             on_progress=on_progress, dificuldade=dificuldade,
         )
     prova_aluno, gabarito_texto = _formatar_blocos(coletados, 1)
-    resumo_dif = _resumo_dificuldade(coletados)
-    conferencia = (
-        "CONFERENCIA DO PROFESSOR\n"
-        f"Gabarito: {contagem}\n"
-        + (f"Dificuldade (Facil:Media:Dificil): {resumo_dif}\n" if resumo_dif else "")
-        + f"Subtipos cobertos ({len(subtipos_unicos)}): "
-        f"{', '.join(subtipos_unicos)}\n"
-        + (f"Tentativas automaticas: {info['tentativas']} de 3. "
-           "A variedade de subtipos foi ajustada automaticamente "
-           "para entregar a prova no tema, com o gabarito equilibrado.\n"
-           if info.get("variedade_relaxada") else "")
-        + "----------------------------------------\n\n"
-    )
+    # Sem secao "Conferencia do professor" na prova (decisao do Erick,
+    # 14/12/2026): dificuldade/subtipos o professor ja ve no site ao
+    # gerar; na prova baixavel fica so um gabarito, no final.
     prova_completa = (
-        f"{conferencia}{prova_aluno}\n\n"
+        f"{prova_aluno}\n\n"
         "GABARITO (SO PARA O PROFESSOR)\n"
         f"{gabarito_texto}\n"
     )
