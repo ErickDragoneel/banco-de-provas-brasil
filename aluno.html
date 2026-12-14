@@ -41,6 +41,21 @@ select,input{width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:8px}
 .redacao{background:#fffbeb;border:2px solid #fde68a;border-radius:14px;padding:20px;margin-top:24px;white-space:pre-wrap;line-height:1.7;font-size:14px}
 footer{background:#0f172a;color:#e2e8f0;text-align:center;padding:24px 16px;border-radius:16px;margin-top:24px}
 footer a{color:#facc15;text-decoration:none;font-weight:bold}
+
+/* Polimento visual 14/12/2026 — harmonia roxo/teal/laranja, sem mudar logica */
+body{background:linear-gradient(180deg,#f5f3ff 0%,#f0fdfa 45%,#fff7ed 100%);min-height:100vh}
+button,a.btn,.btn{transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+button:hover:not(:disabled),a.btn:hover,.btn:hover{filter:brightness(1.06)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(124,58,237,.35);outline-offset:2px}
+.card,.passo,.preco{border:1px solid rgba(124,58,237,.10)}
+@media(max-width:640px){body{padding:12px}.card{padding:20px!important;border-radius:16px}.header{padding:20px 14px!important}.header h2{font-size:21px!important;line-height:1.25}h1{font-size:25px!important}}
+
+.header{background:linear-gradient(135deg,#1e1b4b,#6d28d9 65%,#0f766e 135%);box-shadow:0 14px 32px rgba(76,29,149,.25);border-radius:18px;padding:26px 18px}
+.card{box-shadow:0 14px 35px rgba(15,23,42,.08);border-radius:20px}
+.btn{background:linear-gradient(90deg,#6d28d9,#9333ea)}
+.btn-verde{background:linear-gradient(90deg,#16a34a,#0d9488)}
+.bp-barra>div{background:linear-gradient(90deg,#7c3aed,#ec4899,#f97316)}
+.questao{box-shadow:0 6px 18px rgba(15,23,42,.05)}
 </style>
 </head><body><div class="container"><div class="header"><h2>🎓 ALUNO - RESPONDA NO SITE</h2><a href="/" style="color:#facc15">← Voltar</a><p style="margin-top:8px;opacity:.85;font-size:14px">Você responde aqui mesmo. O gabarito só aparece depois que você entregar a prova.</p></div><div class="card">
 <label>O que você quer fazer?</label>
@@ -96,7 +111,7 @@ footer a{color:#facc15;text-decoration:none;font-weight:bold}
 </div></div>
 
 <script>
-// BLOQUEIO POS-BETA (v4): depois de 16/12/2026, so entra quem
+// BLOQUEIO POS-BETA (v4): depois de 31/12/2026, so entra quem
 // tem login + assinatura ativa. /api/acesso diz para onde ir.
 function bpToken(){return localStorage.getItem('bp_token')||'';}
 function bpUrl(u){var t=bpToken();return t?u+(u.indexOf('?')>=0?'&':'?')+'token='+encodeURIComponent(t):u;}

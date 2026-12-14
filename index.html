@@ -55,6 +55,29 @@
   footer .contato{font-size:14px;line-height:1.8}
   footer a{color:#facc15;text-decoration:none;font-weight:bold}
   footer .copy{font-size:12px;color:#64748b;margin-top:16px;line-height:1.6}
+
+/* Polimento visual 14/12/2026 — harmonia roxo/teal/laranja, sem mudar logica */
+body{background:linear-gradient(180deg,#f5f3ff 0%,#f0fdfa 45%,#fff7ed 100%);min-height:100vh}
+button,a.btn,.btn{transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+button:hover:not(:disabled),a.btn:hover,.btn:hover{filter:brightness(1.06)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(124,58,237,.35);outline-offset:2px}
+.card,.passo,.preco{border:1px solid rgba(124,58,237,.10)}
+@media(max-width:640px){body{padding:12px}.card{padding:20px!important;border-radius:16px}.header{padding:20px 14px!important}.header h2{font-size:21px!important;line-height:1.25}h1{font-size:25px!important}}
+
+.topo-pe{background:linear-gradient(90deg,#f97316,#ec4899,#7c3aed,#0d9488);height:6px}
+.topo-branco,.topo-vermelho{display:none}
+header{padding:34px 16px 24px;background:linear-gradient(180deg,#ffffff,#faf5ff)}
+.hero{background:linear-gradient(135deg,#312e81 0%,#6d28d9 55%,#0f766e 130%);box-shadow:0 18px 40px rgba(76,29,149,.28);padding:40px 26px}
+.hero h1{font-size:34px;letter-spacing:-.02em}
+.hero .btn-hero{background:linear-gradient(90deg,#f97316,#f59e0b);color:#fff;box-shadow:0 10px 24px rgba(249,115,22,.35)}
+.card{box-shadow:0 10px 30px rgba(15,23,42,.07);border-radius:18px;padding:24px}
+.card h2{color:#1e1b4b}
+.btn{border-radius:12px;padding:15px}
+.btn-azul{background:linear-gradient(90deg,#2563eb,#0d9488)}
+.btn-roxo{background:linear-gradient(90deg,#6d28d9,#9333ea)}
+.btn-laranja{background:linear-gradient(90deg,#ea580c,#f97316)}
+.selo-beta{background:#ccfbf1;color:#115e59;border:1px solid #5eead4}
+.passo,.preco{box-shadow:0 8px 24px rgba(15,23,42,.06)}
 </style>
 </head>
 <body>
@@ -65,7 +88,7 @@
     <div id="logo-texto" class="logo-texto" style="display:none">BANCO DE<br><span>PROVAS BRASIL</span></div>
   </div>
   <div class="selo">3 plataformas em 1 site</div><br>
-  <div class="selo-beta" id="selo-beta">Beta grátis até 16/12/2026 &bull; Lançamento em fevereiro/2027</div>
+  <div class="selo-beta" id="selo-beta">Beta grátis até 31/12/2026 &bull; Lançamento em fevereiro/2027</div>
   <div id="barra-login" style="margin-top:14px;font-size:14px">
     <a href="/login" style="color:#2563eb;font-weight:700">Entrar</a> &nbsp;·&nbsp;
     <a href="/cadastro" style="color:#2563eb;font-weight:700">Criar conta grátis</a>
@@ -83,14 +106,14 @@
           ' &nbsp;·&nbsp; <a href="#" onclick="localStorage.removeItem(\'bp_token\');localStorage.removeItem(\'bp_usuario\');location.reload();return false;" style="color:#64748b">Sair</a>';
       } catch(e) {}
     })();
-    // BLOQUEIO POS-BETA (v4): depois de 16/12/2026 o selo mostra
+    // BLOQUEIO POS-BETA (v4): depois de 31/12/2026 o selo mostra
     // que e preciso ter cadastro e assinar um plano.
     (function(){
       try {
         fetch('/api/acesso').then(function(r){ return r.json(); }).then(function(d){
           if (!d.beta_ativa) {
             var selo = document.getElementById('selo-beta');
-            if (selo) selo.textContent = 'Beta encerrada em 16/12/2026 — é preciso ter cadastro e assinar um plano';
+            if (selo) selo.textContent = 'Beta encerrada em 31/12/2026 — é preciso ter cadastro e assinar um plano';
             var mini = document.querySelector('.hero .mini');
             if (mini) mini.textContent = 'Acesso com cadastro e assinatura ativa';
           }
