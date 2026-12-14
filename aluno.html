@@ -152,7 +152,7 @@ function bpProgMostrar(feitas, total, mensagem){
   else previsao = '';
   var tent = '';
   var mm = String(bpProg.msg || '').match(/tentativa \d+ de 3/i);
-  if (mm) tent = '<br>🔁 ' + esc(mm[0]) + ' — tentando de novo sozinha, sem você clicar em nada.';
+  tent = ''; // correcao automatica silenciosa, sem mostrar tentativa
   alvo.innerHTML = '<b>⏳ Gerando sua prova...</b><br>' + esc(bpProg.msg || 'Gerando...') + '<br><b>' + feitas + '/' + total + ' questões — ' + pct + '%</b><br>' + esc(previsao) + ' Não feche a página.' + tent + '<div class="bp-barra"><div style="width:' + pct + '%"></div></div><div style="font-size:12px;color:#64748b">Gerando há ' + Math.round(decorrido) + ' segundos.</div>';
 }
 function bpProgIniciar(total, alvo){

@@ -1565,7 +1565,7 @@ def _gerar_blocos(client, materia, nivel, tema, quantidade, adaptada,
     """
     if on_progress:
         on_progress(0, quantidade,
-                    f"Gerando... tentativa {tentativa} de 3")
+                    "Gerando sua prova, montando as questoes...")
     coletados = []
     subtipos_usados = []
     inicio = 1
@@ -1732,8 +1732,7 @@ def _gerar_blocos(client, materia, nivel, tema, quantidade, adaptada,
         if on_progress:
             on_progress(
                 len(coletados), quantidade,
-                f"Ajustando a variedade da prova "
-                f"(tentativa {_tentativa + 1} de 3)",
+                "Ajustando a variedade das questoes...",
             )
     distintos, rep, unicos = _avaliar_cobertura(coletados, quantidade, tema)
 
@@ -1825,7 +1824,7 @@ def _gerar_blocos_com_retentativas(client, materia, nivel, tema,
     for tentativa in (1, 2, 3):
         if on_progress:
             on_progress(0, quantidade,
-                        f"Gerando... tentativa {tentativa} de 3")
+                        "Gerando sua prova, montando as questoes...")
         try:
             blocos, contagem, subtipos = _gerar_blocos(
                 client, materia, nivel, tema, quantidade, adaptada,
@@ -1850,9 +1849,7 @@ def _gerar_blocos_com_retentativas(client, materia, nivel, tema,
                     melhor_blocos = list(candidatos)
             if on_progress:
                 on_progress(0, quantidade,
-                            f"Gerando... tentativa {tentativa} de 3 "
-                            "nao cobriu o tema — tentando de novo "
-                            "sozinho, sem voce clicar em nada.")
+                            "Gerando sua prova, ajustando a variedade das questoes...")
     # As 3 tentativas falharam. Aceita o melhor resultado, se ele
     # passar no piso de seguranca (e o que a 3a tentativa faria);
     # senao, erro claro dizendo que foram 3 tentativas automaticas.
