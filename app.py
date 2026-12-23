@@ -816,6 +816,11 @@ def logo():
     return FileResponse(BASE_DIR / "logo.png", media_type="image/jpeg")
 
 
+@app.get("/logo.svg")
+def logo_svg():
+    return FileResponse(BASE_DIR / "logo.svg", media_type="image/svg+xml")
+
+
 @app.get("/favicon.ico")
 def favicon():
     return FileResponse(BASE_DIR / "logo.png", media_type="image/jpeg")
