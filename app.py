@@ -54,8 +54,8 @@ Versao v4 (dez/2026) - prova interativa no site:
   MERCADO_PAGO_ACCESS_TOKEN no ambiente. O Erick vende como pessoa
   fisica (CPF), sem CNPJ por enquanto.
 - BLOQUEIO POS-BETA (atualizacao da v4, 08/12/2026, SEM criar v5):
-  beta gratuita ate 31/12/2026 (DATA_FIM_BETA). A partir de
-  17/12/2026, gerar prova, responder no site e corrigir por foto
+  beta gratuita ate 31/01/2027 (DATA_FIM_BETA). A partir de
+  01/02/2027, gerar prova, responder no site e corrigir por foto
   exigem LOGIN + ASSINATURA ATIVA (plano pago via Pix). A inicial,
   /login, /cadastro e /planos continuam livres. Admins (Erick e
   Bita) nao precisam pagar. O endpoint /api/acesso diz a tela se
@@ -159,7 +159,7 @@ MAX_QUESTOES = 60
 TAMANHO_LOTE = 10
 
 # --- BLOQUEIO POS-BETA (v4, 08/12/2026) ---
-# Beta gratuita ate 31/12/2026 INCLUSIVE. A partir de 01/01/2027,
+# Beta gratuita ate 31/01/2027 INCLUSIVE. A partir de 01/02/2027,
 # gerar prova (Professor, Aluno e Concurso, incluindo ENEM completo
 # e simulado com questoes reais), responder no site, corrigir
 # redacao por foto e corrigir prova por foto exigem LOGIN +
@@ -171,12 +171,12 @@ TAMANHO_LOTE = 10
 # (testadores.json) e quem entrou por codigo de escola/cursinho
 # valido (escolas.json) nao precisam de assinatura (ver
 # _acesso_liberado).
-DATA_FIM_BETA = _date(2026, 12, 31)
+DATA_FIM_BETA = _date(2027, 1, 31)
 
 
 def _data_de_hoje():
     """Data de hoje. So para TESTE: BETA_HOJE=AAAA-MM-DD simula
-    outra data (ex.: BETA_HOJE=2026-12-17 testa o bloqueio sem
+    outra data (ex.: BETA_HOJE=2027-02-01 testa o bloqueio sem
     esperar o dia 16). Sem essa variavel, vale a data de verdade."""
     teste = os.getenv("BETA_HOJE", "").strip()
     if teste:
@@ -188,7 +188,7 @@ def _data_de_hoje():
 
 
 def _beta_ativa(hoje=None):
-    """True enquanto a beta gratuita esta valendo (ate 31/12/2026)."""
+    """True enquanto a beta gratuita esta valendo (ate 31/01/2027)."""
     return (_data_de_hoje() if hoje is None else hoje) <= DATA_FIM_BETA
 
 
@@ -256,7 +256,7 @@ def _erro_assinatura(usuario, acao="gerar provas"):
         "motivo": motivo,
         "exige_assinatura": True,
         "redirect": "/planos",
-        "fim_beta": "2026-12-31",
+        "fim_beta": "2027-01-31",
     }
 
 
@@ -277,11 +277,11 @@ def _verificar_acesso_pago(request, token_extra=""):
         return usuario, None
     if not usuario:
         return None, {
-            "erro": ("A beta gratuita terminou em 31/12/2026. "
+            "erro": ("A beta gratuita terminou em 31/01/2027. "
                      "Faca login para continuar usando o Banco de Provas."),
             "exige_login": True,
             "redirect": "/login",
-            "fim_beta": "2026-12-31",
+            "fim_beta": "2027-01-31",
         }
     if _acesso_liberado(usuario):
         return usuario, None
@@ -3723,10 +3723,10 @@ def entregar_prova(entrega: EntregaProva):
         usuario_entrega = (auth_mod.verificar_token(entrega.token)
                            if entrega.token else None)
         if not usuario_entrega:
-            return {"erro": ("A beta gratuita terminou em 31/12/2026. "
+            return {"erro": ("A beta gratuita terminou em 31/01/2027. "
                              "Faca login para entregar a prova."),
                     "exige_login": True, "redirect": "/login",
-                    "fim_beta": "2026-12-31"}
+                    "fim_beta": "2027-01-31"}
         if not _acesso_liberado(usuario_entrega):
             return _erro_assinatura(usuario_entrega,
                                     "entregar a prova")
@@ -3792,7 +3792,7 @@ def entregar_prova(entrega: EntregaProva):
 
 # ============================================================ LOGIN (v4)
 # Login, cadastro e painel de admin. Tudo passa por auth.py; aqui
-# ficam so as rotas. O login e OPCIONAL so na beta (ate 31/12/2026):
+# ficam so as rotas. O login e OPCIONAL so na beta (ate 31/01/2027):
 # sem login, o site funciona como antes (prova na hora, resultado
 # so na tela). Com login, o resultado fica salvo no historico da
 # conta. Depois da beta, login + assinatura ativa sao obrigatorios
@@ -3969,7 +3969,7 @@ def api_acesso(request: Request):
         usuario.get("email", "")) if usuario else None)
     return {
         "beta_ativa": beta,
-        "fim_beta": "2026-12-31",
+        "fim_beta": "2027-01-31",
         "logado": bool(usuario),
         "assinatura_ativa": liberado,
         "familia": bool(usuario and auth_mod.eh_familia(

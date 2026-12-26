@@ -68,7 +68,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div id="areaHistorico"></div>
 </div></div>
 <script>
-// BLOQUEIO POS-BETA (v4): depois de 31/12/2026, so entra quem
+// BLOQUEIO POS-BETA (v4): depois de 31/01/2027, so entra quem
 // tem login + assinatura ativa. /api/acesso diz para onde ir.
 function bpToken(){return localStorage.getItem('bp_token')||'';}
 function bpUrl(u){var t=bpToken();return t?u+(u.indexOf('?')>=0?'&':'?')+'token='+encodeURIComponent(t):u;}
