@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Veja sem cadastro como o Banco de Provas Brasil gera prova no tema pedido, com gabarito equilibrado, correção, nota, Raio-X e exemplo de redação.">
+<title>Demonstração sem cadastro - Banco de Provas Brasil</title><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:linear-gradient(180deg,#f5f3ff,#f0fdfa 45%,#fff7ed);color:#222;min-height:100vh}
+.topo{height:6px;background:linear-gradient(90deg,#f97316,#ec4899,#7c3aed,#0d9488)}
+header{background:linear-gradient(180deg,#fff,#faf5ff);text-align:center;padding:26px 16px 18px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+header img{width:100%;max-width:340px;height:auto;border-radius:14px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+nav a{color:#2563eb;font-weight:700;text-decoration:none;font-size:14px;background:#fff;border:1px solid #ddd6fe;padding:8px 12px;border-radius:999px}
+main{max-width:820px;margin:24px auto;padding:0 16px 24px}
+.hero{background:linear-gradient(135deg,#312e81,#6d28d9 55%,#0f766e 130%);color:#fff;border-radius:20px;padding:36px 24px;text-align:center;box-shadow:0 18px 40px rgba(76,29,149,.28);margin-bottom:20px}
+.hero h1{font-size:32px;line-height:1.2;margin-bottom:12px}
+.hero p{font-size:16px;line-height:1.6;color:#e0e7ff;max-width:620px;margin:0 auto 20px}
+.selo{display:inline-block;background:#ccfbf1;color:#115e59;border:1px solid #5eead4;font-size:13px;font-weight:bold;padding:7px 14px;border-radius:999px;margin-bottom:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-block;text-decoration:none;font-weight:900;padding:14px 24px;border-radius:12px;font-size:16px}
+.btn-amarelo{background:linear-gradient(90deg,#f97316,#f59e0b);color:#fff}
+.btn-verde{background:#16a34a;color:#fff}
+.btn-azul{background:linear-gradient(90deg,#2563eb,#0d9488);color:#fff}
+.btn-claro{background:#fff;color:#312e81}
+h2.titulo{text-align:center;font-size:22px;color:#1e1b4b;margin:30px 0 6px}
+p.sub{text-align:center;font-size:14px;color:#64748b;margin-bottom:16px;line-height:1.5}
+.passos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:640px){.passos{grid-template-columns:1fr}.hero h1{font-size:26px}}
+.passo,.card,.preco{background:#fff;border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(15,23,42,.06);border:1px solid rgba(124,58,237,.10)}
+.passo{text-align:center}.passo .num{font-size:26px;font-weight:900;color:#6d28d9}
+.passo h3,.card h3{font-size:16px;margin:8px 0 6px;color:#1e1b4b}
+.passo p,.card p,.card li{font-size:14px;color:#555;line-height:1.6}
+.card{margin-bottom:14px}.card ul{margin:8px 0 0 18px}
+.precos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:640px){.precos{grid-template-columns:1fr}}
+.preco{text-align:center}.preco .valor{font-size:28px;font-weight:900;color:#2563eb;margin:8px 0 4px}
+.preco p{font-size:13px;color:#555;line-height:1.5}
+.aviso{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:16px;font-size:14px;line-height:1.6;color:#78350f;margin-bottom:16px}
+.questao{background:#fff;border-radius:14px;padding:18px;margin-bottom:12px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+.questao h3{font-size:15px;color:#1e1b4b;margin-bottom:8px;line-height:1.5}
+.questao li{font-size:14px;color:#444;line-height:1.7;margin-left:20px}
+.gabarito{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.gabarito span{background:#312e81;color:#fff;font-weight:900;padding:10px 14px;border-radius:10px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+th,td{padding:12px;font-size:14px;text-align:left;border-bottom:1px solid #e5e7eb}
+th{background:#312e81;color:#fff}
+.ok{color:#16a34a;font-weight:900}.erro{color:#dc2626;font-weight:900}
+footer{background:#0f172a;color:#e2e8f0;text-align:center;padding:28px 16px;margin-top:10px}
+footer .marca{font-size:18px;font-weight:bold;color:#fff}
+footer p{font-size:14px;line-height:1.8;color:#cbd5e1;margin-top:8px}
+footer a{color:#facc15;text-decoration:none;font-weight:bold}
+</style></head>
+<body><div class="topo"></div>
+<header><a href="/"><img src="/logo.svg" alt="Banco de Provas Brasil"></a><nav><a href="/">Início</a><a href="/demonstracao">Demonstração</a><a href="/para-professores">Professores</a><a href="/para-alunos">Alunos</a><a href="/para-concurseiros">Concurseiros</a><a href="/para-escolas-e-cursinhos">Escolas e cursinhos</a></nav></header>
+<main>
+<section class="hero"><div class="selo">Demonstração pública • Sem cadastro • Exemplo pré-gerado</div>
+<h1>Veja como funciona, sem criar conta</h1>
+<p>Este é um exemplo completo e ilustrativo do fluxo: o professor pede o tema, a prova é gerada com gabarito, o aluno responde e a correção mostra nota e Raio-X. Não é depoimento nem resultado de cliente.</p>
+<div class="cta"><a class="btn btn-amarelo" href="/professor">Testar grátis até 31/01/2027</a>
+<a class="btn btn-verde" href="https://wa.me/5583999387744?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Erick!%20Quero%20conhecer%20o%20Banco%20de%20Provas%20Brasil.">Falar no WhatsApp (83) 99938-7744</a></div></section>
+
+<h2 class="titulo">Passo 1 — O professor pede o tema</h2>
+<p class="sub">Tema aberto, do jeito que a turma está estudando</p>
+<div class="card"><p><strong>Matéria:</strong> Língua Portuguesa · <strong>Turma:</strong> 2º ano do Ensino Médio<br>
+<strong>Tema digitado pelo professor:</strong> “Crase: casos obrigatórios e proibidos” · <strong>Quantidade:</strong> 5 questões (na plataforma, até 60)</p></div>
+
+<h2 class="titulo">Passo 2 — A prova gerada</h2>
+<p class="sub">Questões de exemplo, com subtipos diferentes do mesmo tema</p>
+<div class="questao"><h3>1. Assinale a frase em que o uso da crase é obrigatório:</h3><ol type="A"><li>Vou a pé até a escola.</li><li>Entregou a prova à diretora.</li><li>Começou a estudar cedo.</li><li>Referiu-se a ela com respeito.</li><li>Chegou a casa cansado.</li></ol></div><div class="questao"><h3>2. Complete: “A reunião será ___ 14 horas.”</h3><ol type="A"><li>a</li><li>à</li><li>há</li><li>às</li><li>as</li></ol></div><div class="questao"><h3>3. Complete: “___ noite, ela revisou todo o conteúdo.”</h3><ol type="A"><li>À</li><li>A</li><li>Há</li><li>As</li><li>Às</li></ol></div><div class="questao"><h3>4. Assinale a frase em que NÃO ocorre crase:</h3><ol type="A"><li>Fui à feira pela manhã.</li><li>Cheguei à conclusão certa.</li><li>Entreguei o livro a ele.</li><li>Voltei à escola ontem.</li><li>Assistiu à aula inteira.</li></ol></div><div class="questao"><h3>5. Complete: “Referiu-se ___ aluna que tirou a maior nota.”</h3><ol type="A"><li>aquela</li><li>a aquela</li><li>há aquela</li><li>àquelas</li><li>àquela</li></ol></div>
+<div class="card"><h3>Gabarito equilibrado (A–E)</h3>
+<div class="gabarito"><span>1 · B</span><span>2 · D</span><span>3 · A</span><span>4 · C</span><span>5 · E</span></div>
+<p>O gabarito é distribuído entre as letras, sem sequência longa da mesma resposta — para o aluno não “chutar pelo padrão”.</p></div>
+
+<h2 class="titulo">Passo 3 — O aluno responde e entrega</h2>
+<p class="sub">Exemplo de respostas de um aluno nesta prova</p>
+<table><tr><th>Questão</th><th>Resposta do aluno</th><th>Gabarito</th><th>Resultado</th></tr>
+<tr><td>1</td><td>B</td><td>B</td><td class="ok">Acertou</td></tr>
+<tr><td>2</td><td>D</td><td>D</td><td class="ok">Acertou</td></tr>
+<tr><td>3</td><td>A</td><td>A</td><td class="ok">Acertou</td></tr>
+<tr><td>4</td><td>A</td><td>C</td><td class="erro">Errou</td></tr>
+<tr><td>5</td><td>E</td><td>E</td><td class="ok">Acertou</td></tr></table>
+
+<h2 class="titulo">Passo 4 — Correção com nota e Raio-X</h2>
+<div class="card"><p><strong>Nota do exemplo: 8,0</strong> (4 de 5 questões).</p>
+<ul><li><strong>Domina:</strong> crase antes de substantivo feminino determinado, antes de horas, em locução adverbial (“à noite”) e com pronome demonstrativo (“àquela”).</li>
+<li><strong>Revisar:</strong> casos proibidos — não há crase antes de pronome pessoal (“entreguei a ele”).</li>
+<li><strong>Próximo passo sugerido:</strong> gerar uma prova curta só de casos proibidos para fechar a lacuna.</li></ul>
+<p style="margin-top:10px">É esse Raio-X por subtipo que mostra <em>onde</em> o aluno erra, não só quantos pontos ele fez.</p></div>
+
+<h2 class="titulo">E a redação?</h2>
+<div class="card"><p><strong>Exemplo ilustrativo de correção:</strong> tema “Desafios para a valorização da educação pública no Brasil”.</p>
+<ul><li>Competência 1 (norma culta): 160</li><li>Competência 2 (tema e repertório): 140</li>
+<li>Competência 3 (argumentação): 160</li><li>Competência 4 (coesão): 140</li>
+<li>Competência 5 (proposta de intervenção): 160</li></ul>
+<p style="margin-top:10px"><strong>Nota do exemplo: 760 de 1000</strong>, com apontamento do que melhorar em cada competência. Na plataforma, a redação pode ser corrigida a partir da foto do texto escrito à mão.</p></div>
+
+<div class="aviso">Esta página é uma demonstração com conteúdo de exemplo já pronto — ela não gera prova nova a cada visita. Para gerar a sua, no seu tema, use o teste grátis da beta.</div>
+<div class="cta"><a class="btn btn-amarelo" href="/professor">Testar grátis até 31/01/2027</a>
+<a class="btn btn-verde" href="https://wa.me/5583999387744?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Erick!%20Quero%20conhecer%20o%20Banco%20de%20Provas%20Brasil.">WhatsApp (83) 99938-7744</a></div>
+<h2 class="titulo">Quem criou</h2><div class="card"><p>O Banco de Provas Brasil foi criado por <strong>João Erick</strong>, em João Pessoa/PB, para ajudar a mãe dele, professora da rede estadual, a preparar e corrigir provas sem perder o fim de semana inteiro nisso. Você fala direto com quem criou: WhatsApp <strong>(83) 99938-7744</strong> e e-mail <strong>bancodeprovasbrasil@gmail.com</strong>.</p></div>
+</main><footer><div class="marca">BANCO DE PROVAS BRASIL</div>
+<p>Criado por João Erick para ajudar a mãe, professora da rede estadual, a preparar e corrigir provas.<br>
+📱 WhatsApp: <a href="https://wa.me/5583999387744?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Erick!%20Quero%20conhecer%20o%20Banco%20de%20Provas%20Brasil.">(83) 99938-7744</a> · 📧 <a href="mailto:bancodeprovasbrasil@gmail.com">bancodeprovasbrasil@gmail.com</a><br>
+📷 <a href="https://www.instagram.com/bancodeprovasbrasil/">@bancodeprovasbrasil</a> · Beta grátis até 31/01/2027 · Lançamento em fevereiro/2027</p></footer></body></html>

@@ -809,6 +809,34 @@ def pagina_concurso():
     return FileResponse(BASE_DIR / "concurso.html")
 
 
+# Paginas publicas de apresentacao (26/12/2026): demonstracao sem
+# cadastro (conteudo de exemplo estatico, sem chamar a IA) e paginas
+# por publico. Nao alteram geracao, precos nem regras de acesso.
+@app.get("/demonstracao")
+def pagina_demonstracao():
+    return FileResponse(BASE_DIR / "demonstracao.html")
+
+
+@app.get("/para-professores")
+def pagina_para_professores():
+    return FileResponse(BASE_DIR / "para-professores.html")
+
+
+@app.get("/para-alunos")
+def pagina_para_alunos():
+    return FileResponse(BASE_DIR / "para-alunos.html")
+
+
+@app.get("/para-concurseiros")
+def pagina_para_concurseiros():
+    return FileResponse(BASE_DIR / "para-concurseiros.html")
+
+
+@app.get("/para-escolas-e-cursinhos")
+def pagina_para_escolas_e_cursinhos():
+    return FileResponse(BASE_DIR / "para-escolas-e-cursinhos.html")
+
+
 @app.get("/logo.png")
 def logo():
     # O arquivo se chama logo.png, mas o conteudo e JPEG (1600x1600).
@@ -844,6 +872,11 @@ def sitemap():
 <url><loc>https://www.bancodeprovasbrasil.com.br/corrigir-provas</loc><priority>0.8</priority></url>
 <url><loc>https://www.bancodeprovasbrasil.com.br/aluno</loc><priority>0.8</priority></url>
 <url><loc>https://www.bancodeprovasbrasil.com.br/concurso</loc><priority>0.8</priority></url>
+<url><loc>https://www.bancodeprovasbrasil.com.br/demonstracao</loc><priority>0.9</priority></url>
+<url><loc>https://www.bancodeprovasbrasil.com.br/para-professores</loc><priority>0.8</priority></url>
+<url><loc>https://www.bancodeprovasbrasil.com.br/para-alunos</loc><priority>0.8</priority></url>
+<url><loc>https://www.bancodeprovasbrasil.com.br/para-concurseiros</loc><priority>0.8</priority></url>
+<url><loc>https://www.bancodeprovasbrasil.com.br/para-escolas-e-cursinhos</loc><priority>0.8</priority></url>
 </urlset>"""
     return PlainTextResponse(xml, media_type="application/xml")
 
