@@ -873,6 +873,12 @@ def logo_svg():
     return FileResponse(BASE_DIR / "logo.svg", media_type="image/svg+xml")
 
 
+@app.get("/bento.js")
+def bento_js():
+    # Mascote interativo Bento (01/01/2027): arquivo leve, sem coleta.
+    return FileResponse(BASE_DIR / "bento.js", media_type="application/javascript")
+
+
 @app.get("/favicon.ico")
 def favicon():
     return FileResponse(BASE_DIR / "logo.png", media_type="image/jpeg")
@@ -929,16 +935,16 @@ svg{width:min(100%,460px);height:auto}.livro{animation:balanca 2.4s ease-in-out 
 @media(prefers-reduced-motion:reduce){.livro{animation:none}}
 </style></head><body><main>
 <svg viewBox="0 0 460 260" role="img" aria-labelledby="titulo-svg desc-svg">
-<title id="titulo-svg">Bonequinho procurando um livro numa bibliotecazinha</title>
-<desc id="desc-svg">Prateleiras com livros coloridos e um espaço vazio, enquanto um bonequinho segura uma lupa procurando o livro que falta.</desc>
+<title id="titulo-svg">Bento procurando um livro numa bibliotecazinha</title>
+<desc id="desc-svg">Prateleiras com livros coloridos e um espaço vazio, enquanto o Bento, de cachos pretos e óculos retangulares, segura uma lupa procurando o livro que falta.</desc>
 <rect x="35" y="35" width="300" height="190" rx="14" fill="#fef3c7" stroke="#92400e" stroke-width="6"/>
 <line x1="45" y1="98" x2="325" y2="98" stroke="#92400e" stroke-width="7"/><line x1="45" y1="162" x2="325" y2="162" stroke="#92400e" stroke-width="7"/>
 <g><rect x="60" y="52" width="22" height="42" rx="4" fill="#2563eb"/><rect x="86" y="48" width="24" height="46" rx="4" fill="#e30613"/><rect x="114" y="55" width="20" height="39" rx="4" fill="#16a34a"/><rect x="164" y="50" width="24" height="44" rx="4" fill="#f97316"/><rect x="192" y="54" width="20" height="40" rx="4" fill="#7c3aed"/><rect x="240" y="52" width="22" height="42" rx="4" fill="#0d9488"/><rect x="266" y="48" width="24" height="46" rx="4" fill="#db2777"/></g>
 <rect x="138" y="50" width="22" height="44" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 5"/><text x="149" y="80" text-anchor="middle" font-size="24" font-weight="bold" fill="#64748b">?</text>
 <g><rect x="62" y="118" width="24" height="40" rx="4" fill="#facc15"/><rect x="90" y="114" width="20" height="44" rx="4" fill="#2563eb"/><rect x="140" y="118" width="22" height="40" rx="4" fill="#16a34a"/><rect x="190" y="114" width="24" height="44" rx="4" fill="#e30613"/><rect x="242" y="118" width="20" height="40" rx="4" fill="#7c3aed"/><rect x="286" y="114" width="24" height="44" rx="4" fill="#f97316"/></g>
 <g><rect x="66" y="182" width="22" height="38" rx="4" fill="#0d9488"/><rect x="116" y="178" width="24" height="42" rx="4" fill="#db2777"/><rect x="166" y="182" width="20" height="38" rx="4" fill="#2563eb"/><rect x="216" y="178" width="24" height="42" rx="4" fill="#facc15"/><rect x="266" y="182" width="22" height="38" rx="4" fill="#16a34a"/></g>
-<g class="livro"><circle cx="382" cy="92" r="27" fill="#fbbf24" stroke="#92400e" stroke-width="4"/><circle cx="373" cy="88" r="3" fill="#111827"/><circle cx="391" cy="88" r="3" fill="#111827"/><path d="M372 104 Q382 111 392 104" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
-<path d="M382 119 L382 176" stroke="#1e40af" stroke-width="16" stroke-linecap="round"/><path d="M382 138 L338 112" stroke="#f59e0b" stroke-width="11" stroke-linecap="round"/><path d="M382 142 L420 166" stroke="#f59e0b" stroke-width="11" stroke-linecap="round"/>
+<g class="livro"><circle cx="382" cy="92" r="27" fill="#9a623d"/><g fill="#111827"><circle cx="360" cy="76" r="10"/><circle cx="371" cy="68" r="11"/><circle cx="384" cy="66" r="12"/><circle cx="397" cy="69" r="11"/><circle cx="405" cy="78" r="10"/><circle cx="366" cy="82" r="9"/><circle cx="378" cy="79" r="9"/><circle cx="391" cy="79" r="9"/><circle cx="401" cy="84" r="8"/></g><g fill="none" stroke="#111827" stroke-width="3.4"><rect x="361" y="88" width="18" height="15" rx="3"/><rect x="386" y="88" width="18" height="15" rx="3"/><path d="M379 94 L386 94"/></g><circle cx="370" cy="95.5" r="2.4" fill="#111827"/><circle cx="395" cy="95.5" r="2.4" fill="#111827"/><path d="M372 110 Q382 116 392 110" fill="none" stroke="#5b3418" stroke-width="4" stroke-linecap="round"/>
+<path d="M382 119 L382 176" stroke="#1e40af" stroke-width="16" stroke-linecap="round"/><path d="M382 138 L338 112" stroke="#9a623d" stroke-width="11" stroke-linecap="round"/><path d="M382 142 L420 166" stroke="#9a623d" stroke-width="11" stroke-linecap="round"/>
 <path d="M382 176 L360 222 M382 176 L406 222" stroke="#111827" stroke-width="12" stroke-linecap="round"/>
 <circle cx="326" cy="102" r="25" fill="rgba(147,197,253,.35)" stroke="#2563eb" stroke-width="7"/><line x1="344" y1="120" x2="360" y2="136" stroke="#92400e" stroke-width="9" stroke-linecap="round"/></g>
 </svg>
