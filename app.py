@@ -837,6 +837,16 @@ def pagina_para_escolas_e_cursinhos():
     return FileResponse(BASE_DIR / "para-escolas-e-cursinhos.html")
 
 
+@app.get("/privacidade")
+def pagina_privacidade():
+    return FileResponse(BASE_DIR / "privacidade.html")
+
+
+@app.get("/termos")
+def pagina_termos():
+    return FileResponse(BASE_DIR / "termos.html")
+
+
 @app.get("/logo.png")
 def logo():
     # O arquivo se chama logo.png, mas o conteudo e JPEG (1600x1600).
@@ -877,23 +887,52 @@ def sitemap():
 <url><loc>https://www.bancodeprovasbrasil.com.br/para-alunos</loc><priority>0.8</priority></url>
 <url><loc>https://www.bancodeprovasbrasil.com.br/para-concurseiros</loc><priority>0.8</priority></url>
 <url><loc>https://www.bancodeprovasbrasil.com.br/para-escolas-e-cursinhos</loc><priority>0.8</priority></url>
+<url><loc>https://www.bancodeprovasbrasil.com.br/planos</loc><priority>0.7</priority></url>
+<url><loc>https://www.bancodeprovasbrasil.com.br/privacidade</loc><priority>0.3</priority></url>
+<url><loc>https://www.bancodeprovasbrasil.com.br/termos</loc><priority>0.3</priority></url>
 </urlset>"""
     return PlainTextResponse(xml, media_type="application/xml")
 
 
 @app.exception_handler(404)
 async def pagina_nao_encontrada(request: Request, exc):
+    # 404 acolhedora (01/01/2027): bibliotecazinha e bonequinho em SVG
+    # leve, sem imagem pesada nem personagem protegido.
     html = """<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pagina nao encontrada - Banco de Provas Brasil</title>
-<style>body{font-family:Arial,sans-serif;background:#f6f7f9;color:#222;text-align:center;padding:60px 20px}
-h1{font-size:64px;color:#2563eb} p{color:#555;margin:12px 0 24px}
-a{display:inline-block;background:#2563eb;color:#fff;text-decoration:none;font-weight:bold;padding:14px 28px;border-radius:10px}</style>
-</head><body><h1>404</h1><h2>Pagina nao encontrada</h2>
-<p>Essa pagina nao existe ou foi movida. Volte para a inicial e gere sua prova por la.</p>
-<a href="/">Voltar para a inicial</a></body></html>"""
+<meta name="robots" content="noindex">
+<title>404 — não encontrei. Vamos procurar? - Banco de Provas Brasil</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f6f7f9;color:#1f2937;text-align:center;padding:36px 18px}
+main{max-width:720px;margin:0 auto;background:#fff;border-radius:24px;padding:30px 22px;box-shadow:0 8px 30px rgba(15,23,42,.10)}
+h1{font-size:clamp(30px,7vw,48px);color:#1e40af;margin:10px 0 8px;line-height:1.15}
+p{color:#475569;font-size:17px;line-height:1.6;margin:0 auto 24px;max-width:520px}
+.acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+button,a.botao{display:inline-block;border:0;cursor:pointer;background:#2563eb;color:#fff;text-decoration:none;font-weight:900;font-size:16px;padding:14px 24px;border-radius:12px}
+button{background:#facc15;color:#111827}button:focus-visible,a.botao:focus-visible{outline:4px solid #93c5fd;outline-offset:3px}
+svg{width:min(100%,460px);height:auto}.livro{animation:balanca 2.4s ease-in-out infinite;transform-origin:center}
+@keyframes balanca{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.livro{animation:none}}
+</style></head><body><main>
+<svg viewBox="0 0 460 260" role="img" aria-labelledby="titulo-svg desc-svg">
+<title id="titulo-svg">Bonequinho procurando um livro numa bibliotecazinha</title>
+<desc id="desc-svg">Prateleiras com livros coloridos e um espaço vazio, enquanto um bonequinho segura uma lupa procurando o livro que falta.</desc>
+<rect x="35" y="35" width="300" height="190" rx="14" fill="#fef3c7" stroke="#92400e" stroke-width="6"/>
+<line x1="45" y1="98" x2="325" y2="98" stroke="#92400e" stroke-width="7"/><line x1="45" y1="162" x2="325" y2="162" stroke="#92400e" stroke-width="7"/>
+<g><rect x="60" y="52" width="22" height="42" rx="4" fill="#2563eb"/><rect x="86" y="48" width="24" height="46" rx="4" fill="#e30613"/><rect x="114" y="55" width="20" height="39" rx="4" fill="#16a34a"/><rect x="164" y="50" width="24" height="44" rx="4" fill="#f97316"/><rect x="192" y="54" width="20" height="40" rx="4" fill="#7c3aed"/><rect x="240" y="52" width="22" height="42" rx="4" fill="#0d9488"/><rect x="266" y="48" width="24" height="46" rx="4" fill="#db2777"/></g>
+<rect x="138" y="50" width="22" height="44" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 5"/><text x="149" y="80" text-anchor="middle" font-size="24" font-weight="bold" fill="#64748b">?</text>
+<g><rect x="62" y="118" width="24" height="40" rx="4" fill="#facc15"/><rect x="90" y="114" width="20" height="44" rx="4" fill="#2563eb"/><rect x="140" y="118" width="22" height="40" rx="4" fill="#16a34a"/><rect x="190" y="114" width="24" height="44" rx="4" fill="#e30613"/><rect x="242" y="118" width="20" height="40" rx="4" fill="#7c3aed"/><rect x="286" y="114" width="24" height="44" rx="4" fill="#f97316"/></g>
+<g><rect x="66" y="182" width="22" height="38" rx="4" fill="#0d9488"/><rect x="116" y="178" width="24" height="42" rx="4" fill="#db2777"/><rect x="166" y="182" width="20" height="38" rx="4" fill="#2563eb"/><rect x="216" y="178" width="24" height="42" rx="4" fill="#facc15"/><rect x="266" y="182" width="22" height="38" rx="4" fill="#16a34a"/></g>
+<g class="livro"><circle cx="382" cy="92" r="27" fill="#fbbf24" stroke="#92400e" stroke-width="4"/><circle cx="373" cy="88" r="3" fill="#111827"/><circle cx="391" cy="88" r="3" fill="#111827"/><path d="M372 104 Q382 111 392 104" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+<path d="M382 119 L382 176" stroke="#1e40af" stroke-width="16" stroke-linecap="round"/><path d="M382 138 L338 112" stroke="#f59e0b" stroke-width="11" stroke-linecap="round"/><path d="M382 142 L420 166" stroke="#f59e0b" stroke-width="11" stroke-linecap="round"/>
+<path d="M382 176 L360 222 M382 176 L406 222" stroke="#111827" stroke-width="12" stroke-linecap="round"/>
+<circle cx="326" cy="102" r="25" fill="rgba(147,197,253,.35)" stroke="#2563eb" stroke-width="7"/><line x1="344" y1="120" x2="360" y2="136" stroke="#92400e" stroke-width="9" stroke-linecap="round"/></g>
+</svg>
+<h1>404 — não encontrei. Vamos procurar?</h1>
+<p>Procurei na bibliotecazinha e esse livro não está na prateleira. A página pode ter mudado de lugar ou o endereço foi digitado diferente.</p>
+<div class="acoes"><button type="button" onclick="window.location.reload()">Atualizar a página</button><a class="botao" href="/">Voltar para a inicial</a></div>
+</main></body></html>"""
     return HTMLResponse(content=html, status_code=404)
-
 
 @app.get("/download_prova")
 def download_prova(request: Request, token: str = ""):
