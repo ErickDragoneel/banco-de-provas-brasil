@@ -91,6 +91,103 @@ header{padding:34px 16px 24px;background:linear-gradient(180deg,#ffffff,#faf5ff)
 .selo-beta{background:#ccfbf1;color:#115e59;border:1px solid #5eead4}
 .passo,.preco{box-shadow:0 8px 24px rgba(15,23,42,.06)}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.bancodeprovasbrasil.com.br/#organizacao",
+      "name": "Banco de Provas Brasil",
+      "url": "https://www.bancodeprovasbrasil.com.br/",
+      "logo": "https://www.bancodeprovasbrasil.com.br/logo.png",
+      "email": "bancodeprovasbrasil@gmail.com",
+      "telephone": "+55-83-99938-7744",
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61597517297496"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "bancodeprovasbrasil@gmail.com",
+        "telephone": "+55-83-99938-7744",
+        "availableLanguage": "pt-BR"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.bancodeprovasbrasil.com.br/#site",
+      "url": "https://www.bancodeprovasbrasil.com.br/",
+      "name": "Banco de Provas Brasil",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@id": "https://www.bancodeprovasbrasil.com.br/#organizacao"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.bancodeprovasbrasil.com.br/#servico",
+      "name": "Banco de Provas Brasil",
+      "serviceType": "Geração e correção de provas e simulados com inteligência artificial",
+      "provider": {
+        "@id": "https://www.bancodeprovasbrasil.com.br/#organizacao"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Brasil"
+      },
+      "url": "https://www.bancodeprovasbrasil.com.br/",
+      "description": "Geração de provas estilo ENEM e por banca, simulados, gabarito, correção e Raio-X de desempenho para professores, alunos, concurseiros, escolas e cursinhos."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.bancodeprovasbrasil.com.br/#perguntas-frequentes",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O que é o Banco de Provas Brasil?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É um site brasileiro para gerar provas e simulados com inteligência artificial para professores, alunos, concurseiros, escolas e cursinhos, no tema pedido e com gabarito."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Preciso criar conta para conhecer o site?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. A demonstração pode ser vista sem cadastro e, durante a beta gratuita até 31/01/2027, o uso é gratuito."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O professor pode escolher o tema da prova?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. O professor digita o tema que a turma está estudando e gera a prova com gabarito equilibrado, pronta para imprimir ou aplicar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Escolas e cursinhos podem usar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Escolas e cursinhos usam pacote fechado por quantidade de alunos e professores, com acesso por código."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como falo com o Banco de Provas Brasil?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pelo e-mail bancodeprovasbrasil@gmail.com ou pelo WhatsApp (83) 99938-7744."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="topo-pe"></div><div class="topo-branco"></div><div class="topo-vermelho"></div>
@@ -165,6 +262,15 @@ header{padding:34px 16px 24px;background:linear-gradient(180deg,#ffffff,#faf5ff)
   </div>
   <p style="text-align:center;margin-top:16px"><a class="btn-hero" href="/planos" style="display:inline-block;background:#16a34a;color:#fff;text-decoration:none;font-weight:900;padding:14px 28px;border-radius:10px;font-size:16px">Assinar por Pix</a></p>
   <p style="text-align:center;font-size:13px;color:#64748b;margin-top:14px">Pacotes para <a href="/para-escolas-e-cursinhos" style="color:#2563eb;font-weight:700">escolas e cursinhos</a> a partir de R$ 349/mês — ou veja a <a href="/demonstracao" style="color:#2563eb;font-weight:700">demonstração sem cadastro</a>.</p>
+
+  <h2 class="secao-titulo">Perguntas frequentes</h2>
+  <div class="card" style="text-align:left">
+    <h3>O que é o Banco de Provas Brasil?</h3><p>É um site brasileiro para gerar provas e simulados com inteligência artificial para professores, alunos, concurseiros, escolas e cursinhos, no tema pedido e com gabarito.</p>
+    <h3>Preciso criar conta para conhecer o site?</h3><p>Não. A demonstração pode ser vista sem cadastro e, durante a beta gratuita até 31/01/2027, o uso é gratuito.</p>
+    <h3>O professor pode escolher o tema da prova?</h3><p>Sim. O professor digita o tema que a turma está estudando e gera a prova com gabarito equilibrado, pronta para imprimir ou aplicar.</p>
+    <h3>Escolas e cursinhos podem usar?</h3><p>Sim. Escolas e cursinhos usam pacote fechado por quantidade de alunos e professores, com acesso por código.</p>
+    <h3>Como falo com o Banco de Provas Brasil?</h3><p>Pelo e-mail bancodeprovasbrasil@gmail.com ou pelo WhatsApp (83) 99938-7744.</p>
+  </div>
 </main>
 <footer>
   <div class="marca">BANCO DE PROVAS BRASIL</div>

@@ -130,6 +130,7 @@ from fastapi.responses import (
     FileResponse,
     HTMLResponse,
     PlainTextResponse,
+    RedirectResponse,
     StreamingResponse,
 )
 import json
@@ -761,6 +762,19 @@ try:
     auth_mod.bootstrap_admins()
 except Exception:
     pass
+
+@app.middleware("http")
+async def canonicalizar_dominio(request: Request, call_next):
+    # Canonical publico e www (01/01/2027): o dominio raiz redireciona
+    # permanentemente para www, preservando caminho e consulta.
+    host = (request.headers.get("host") or "").split(":")[0].lower()
+    if host == "bancodeprovasbrasil.com.br":
+        destino = "https://www.bancodeprovasbrasil.com.br" + request.url.path
+        if request.url.query:
+            destino += "?" + request.url.query
+        return RedirectResponse(destino, status_code=301)
+    return await call_next(request)
+
 
 app.add_middleware(
     CORSMiddleware,

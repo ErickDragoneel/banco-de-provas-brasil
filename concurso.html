@@ -56,7 +56,7 @@ button,a.btn,.btn{transition:transform .15s ease,box-shadow .15s ease,filter .15
 button:hover:not(:disabled),a.btn:hover,.btn:hover{filter:brightness(1.06)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(124,58,237,.35);outline-offset:2px}
 .card,.passo,.preco{border:1px solid rgba(124,58,237,.10)}
-@media(max-width:640px){body{padding:12px}.card{padding:20px!important;border-radius:16px}.header{padding:20px 14px!important}.header h2{font-size:21px!important;line-height:1.25}h1{font-size:25px!important}}
+@media(max-width:640px){body{padding:12px}.card{padding:20px!important;border-radius:16px}.header{padding:20px 14px!important}.header h1,.header h2{font-size:21px!important;line-height:1.25}h1{font-size:25px!important}}
 
 .header{background:linear-gradient(135deg,#431407,#c2410c 60%,#7c3aed 135%);box-shadow:0 14px 32px rgba(124,45,18,.25);border-radius:18px;padding:26px 18px}
 .card{box-shadow:0 14px 35px rgba(15,23,42,.08);border-radius:20px}
@@ -65,7 +65,64 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .bp-barra>div{background:linear-gradient(90deg,#f97316,#ec4899,#7c3aed)}
 .questao{box-shadow:0 6px 18px rgba(15,23,42,.05)}
 </style>
-</head><body><div class="container"><div class="header"><h2>🏛️ CONCURSO POR BANCA - RESPONDA NO SITE</h2><a href="/" style="color:#facc15">← Voltar</a><p style="margin-top:8px;opacity:.85;font-size:14px">Você responde aqui mesmo. O gabarito só aparece depois que você entregar a prova.</p></div><div class="card">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.bancodeprovasbrasil.com.br/concurso#pagina",
+      "url": "https://www.bancodeprovasbrasil.com.br/concurso",
+      "name": "Concurso por banca — responda no site - Banco de Provas Brasil",
+      "description": "Provas por banca para concurseiros responderem no Banco de Provas Brasil.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://www.bancodeprovasbrasil.com.br/#site"
+      },
+      "about": {
+        "@id": "https://www.bancodeprovasbrasil.com.br/#organizacao"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://www.bancodeprovasbrasil.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Concurso por banca — responda no site",
+          "item": "https://www.bancodeprovasbrasil.com.br/concurso"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.bancodeprovasbrasil.com.br/concurso#servico",
+      "name": "Concurso por banca — responda no site — Banco de Provas Brasil",
+      "serviceType": "Geração e correção de provas e simulados com inteligência artificial",
+      "provider": {
+        "@id": "https://www.bancodeprovasbrasil.com.br/#organizacao"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Brasil"
+      },
+      "url": "https://www.bancodeprovasbrasil.com.br/concurso",
+      "description": "Provas por banca para concurseiros responderem no Banco de Provas Brasil.",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Concurseiros"
+      }
+    }
+  ]
+}
+</script>
+</head><body><div class="container"><div class="header"><h1>🏛️ CONCURSO POR BANCA - RESPONDA NO SITE</h1><a href="/" style="color:#facc15">← Voltar</a><p style="margin-top:8px;opacity:.85;font-size:14px">Você responde aqui mesmo. O gabarito só aparece depois que você entregar a prova.</p></div><div class="card">
 <label>Banca Organizadora</label><select id="banca" onchange="verificaBanca()"><option value="CESPE">CESPE / Cebraspe - Cobra Redação e Certo/Errado</option><option value="FGV">FGV - Cobra Redação</option><option value="FCC">FCC - Cobra Redação</option><option value="VUNESP">VUNESP - Cobra Redação</option><option value="AOCP">AOCP - Cobra Redação</option><option value="CESGRANRIO">Cesgranrio - Cobra Redação</option><option value="CONSULPLAN">Consulplan - Cobra Redação</option><option value="IADES">IADES - Cobra Redação</option><option value="FUNDATEC">Fundatec - Cobra Redação</option><option value="IBFC">IBFC</option><option value="QUADRIX">Quadrix</option><option value="IDECAN">IDECAN</option><option value="FUMARC">FUMARC</option><option value="FUNDEP">FUNDEP</option><option value="IBAM">IBAM</option><option value="FEPESE">FEPESE</option><option value="LEGALLE">Legalle</option><option value="OBJETIVA">Objetiva</option><option value="FAUEL">FAUEL</option><option value="OUTRA">Outra banca (digite o nome)</option></select>
 <div id="campoOutraBanca" style="display:none;margin-top:10px"><label style="margin-top:0">Qual banca?</label><input id="bancaOutra" placeholder="Ex: FGV, Cebraspe, FCC..."></div>
 <label style="display:flex;gap:8px;align-items:center;font-weight:600;margin-top:12px"><input id="cobraRedacao" type="checkbox" style="width:20px;height:20px"> Essa banca cobra redação neste concurso</label>
