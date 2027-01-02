@@ -763,19 +763,6 @@ try:
 except Exception:
     pass
 
-@app.middleware("http")
-async def canonicalizar_dominio(request: Request, call_next):
-    # Canonical publico e www (01/01/2027): o dominio raiz redireciona
-    # permanentemente para www, preservando caminho e consulta.
-    host = (request.headers.get("host") or "").split(":")[0].lower()
-    if host == "bancodeprovasbrasil.com.br":
-        destino = "https://www.bancodeprovasbrasil.com.br" + request.url.path
-        if request.url.query:
-            destino += "?" + request.url.query
-        return RedirectResponse(destino, status_code=301)
-    return await call_next(request)
-
-
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -888,7 +875,7 @@ def favicon():
 def robots():
     return PlainTextResponse(
         "User-agent: *\nAllow: /\n"
-        "Sitemap: https://www.bancodeprovasbrasil.com.br/sitemap.xml"
+        "Sitemap: https://bancodeprovasbrasil.com.br/sitemap.xml"
     )
 
 
@@ -896,20 +883,20 @@ def robots():
 def sitemap():
     xml = """<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://www.bancodeprovasbrasil.com.br/</loc><priority>1.0</priority></url>
-<url><loc>https://www.bancodeprovasbrasil.com.br/gerador</loc><priority>0.9</priority></url>
-<url><loc>https://www.bancodeprovasbrasil.com.br/professor</loc><priority>0.9</priority></url>
-<url><loc>https://www.bancodeprovasbrasil.com.br/corrigir-provas</loc><priority>0.8</priority></url>
-<url><loc>https://www.bancodeprovasbrasil.com.br/aluno</loc><priority>0.8</priority></url>
-<url><loc>https://www.bancodeprovasbrasil.com.br/concurso</loc><priority>0.8</priority></url>
-<url><loc>https://www.bancodeprovasbrasil.com.br/demonstracao</loc><priority>0.9</priority></url>
-<url><loc>https://www.bancodeprovasbrasil.com.br/para-professores</loc><priority>0.8</priority></url>
-<url><loc>https://www.bancodeprovasbrasil.com.br/para-alunos</loc><priority>0.8</priority></url>
-<url><loc>https://www.bancodeprovasbrasil.com.br/para-concurseiros</loc><priority>0.8</priority></url>
-<url><loc>https://www.bancodeprovasbrasil.com.br/para-escolas-e-cursinhos</loc><priority>0.8</priority></url>
-<url><loc>https://www.bancodeprovasbrasil.com.br/planos</loc><priority>0.7</priority></url>
-<url><loc>https://www.bancodeprovasbrasil.com.br/privacidade</loc><priority>0.3</priority></url>
-<url><loc>https://www.bancodeprovasbrasil.com.br/termos</loc><priority>0.3</priority></url>
+<url><loc>https://bancodeprovasbrasil.com.br/</loc><priority>1.0</priority></url>
+<url><loc>https://bancodeprovasbrasil.com.br/gerador</loc><priority>0.9</priority></url>
+<url><loc>https://bancodeprovasbrasil.com.br/professor</loc><priority>0.9</priority></url>
+<url><loc>https://bancodeprovasbrasil.com.br/corrigir-provas</loc><priority>0.8</priority></url>
+<url><loc>https://bancodeprovasbrasil.com.br/aluno</loc><priority>0.8</priority></url>
+<url><loc>https://bancodeprovasbrasil.com.br/concurso</loc><priority>0.8</priority></url>
+<url><loc>https://bancodeprovasbrasil.com.br/demonstracao</loc><priority>0.9</priority></url>
+<url><loc>https://bancodeprovasbrasil.com.br/para-professores</loc><priority>0.8</priority></url>
+<url><loc>https://bancodeprovasbrasil.com.br/para-alunos</loc><priority>0.8</priority></url>
+<url><loc>https://bancodeprovasbrasil.com.br/para-concurseiros</loc><priority>0.8</priority></url>
+<url><loc>https://bancodeprovasbrasil.com.br/para-escolas-e-cursinhos</loc><priority>0.8</priority></url>
+<url><loc>https://bancodeprovasbrasil.com.br/planos</loc><priority>0.7</priority></url>
+<url><loc>https://bancodeprovasbrasil.com.br/privacidade</loc><priority>0.3</priority></url>
+<url><loc>https://bancodeprovasbrasil.com.br/termos</loc><priority>0.3</priority></url>
 </urlset>"""
     return PlainTextResponse(xml, media_type="application/xml")
 
